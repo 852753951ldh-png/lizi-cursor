@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>栗子 · RedPanda — 65 KB 桌面小熊猫指针伙伴</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2311100f'/%3E%3Ccircle cx='32' cy='32' r='16' fill='%237a3b24'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%2311100f'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --ground: #f3f1ec;
+      --surface: #ffffff;
+      --surface-soft: #f8f6f2;
+      --ink: #11100f;
+      --muted: #66625c;
+      --hairline: rgba(17, 16, 15, 0.09);
+      --hairline-strong: rgba(17, 16, 15, 0.16);
+      --accent: #7a3b24;        /* 深栗色 */
+      --accent-soft: #f5ebe6;
+      --accent-glow: rgba(122, 59, 36, 0.16);
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    body[data-theme="orange"] {
+      --accent: #d96b27;        /* 亮橙色 */
+      --accent-soft: #fdf0e6;
+      --accent-glow: rgba(217, 107, 39, 0.18);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--ground);
+      color: var(--ink);
+      font-family: "Microsoft YaHei UI", "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.35s ease;
+    }
+
+    /* 顶部极细滚动进度线 */
+    .top-progress {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: 0 50%;
+      z-index: 100;
+      pointer-events: none;
+      transition: background 0.3s ease;
+    }
+
+    /* 悬浮极简导航 */
+    .nav {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1140px, calc(100% - 36px));
+      padding: 9px 12px 9px 18px;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid var(--hairline);
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 80;
+      box-shadow: 0 8px 30px rgba(17, 16, 15, 0.045);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 14.5px;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-orb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      position: relative;
+      display: grid;
+      place-items: center;
+      transition: background 0.3s ease, transform 0.3s var(--ease);
+    }
+
+    .brand-orb::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #11100f;
+      box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.55);
+    }
+
+    .nav-brand:hover .brand-orb {
+      transform: scale(1.12);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .theme-switch {
+      display: inline-flex;
+      background: var(--surface-soft);
+      border: 1px solid var(--hairline);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .theme-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s ease;
+    }
+
+    .theme-btn i {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .theme-btn.active {
+      background: #fff;
+      color: var(--ink);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--ink);
+      background: rgba(17, 16, 15, 0.05);
+    }
+
+    .nav-cta {
+      text-decoration: none;
+      background: var(--ink);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 18px;
+      border-radius: 999px;
+      transition: transform 0.25s var(--ease), background 0.2s ease;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    /* ===== HERO：大字报景深 + 实时毛线球阻尼交互台 ===== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 120px 28px 80px;
+      overflow: hidden;
+    }
+
+    .hero-watermark {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -52%);
+      font-size: clamp(100px, 18vw, 270px);
+      font-weight: 900;
+      letter-spacing: -0.05em;
+      color: rgba(17, 16, 15, 0.04);
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+      will-change: transform;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1100px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      align-items: center;
+      gap: 54px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 18px;
+      transition: color 0.3s ease;
+    }
+
+    .eyebrow i {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(44px, 5.4vw, 74px);
+      line-height: 1.04;
+      letter-spacing: -0.035em;
+      font-weight: 800;
+    }
+
+    .hero h1 span {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .hero-desc {
+      margin: 22px 0 32px;
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--muted);
+      max-width: 470px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-main {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      background: var(--ink);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 13px 26px;
+      border-radius: 999px;
+      transition: transform 0.25s var(--ease), background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-main:hover {
+      background: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px var(--accent-glow);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--hairline);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 13px 22px;
+      border-radius: 999px;
+      transition: background 0.2s ease, transform 0.25s var(--ease);
+    }
+
+    .btn-outline:hover {
+      background: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* 右侧实时物理交互演示台 */
+    .playground-card {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 28px;
+      box-shadow: 0 26px 76px rgba(17, 16, 15, 0.085);
+      overflow: hidden;
+      cursor: crosshair;
+      will-change: transform;
+    }
+
+    .pg-grid {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(17, 16, 15, 0.06) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    .pg-status {
+      position: absolute;
+      top: 18px;
+      left: 20px;
+      right: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .pg-badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 999px;
+      transition: all 0.25s ease;
+    }
+
+    .pg-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .pg-yarn {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 34% 30%, rgba(255, 255, 255, 0.28), transparent 46%), var(--accent);
+      box-shadow: 0 12px 28px var(--accent-glow), inset 0 -4px 10px rgba(0, 0, 0, 0.22);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 4;
+      display: grid;
+      place-items: center;
+      transition: background 0.3s ease;
+    }
+
+    .pg-yarn::after {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #11100f;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.72);
+    }
+
+    .pg-foot {
+      position: absolute;
+      bottom: 16px;
+      left: 20px;
+      right: 20px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 34px;
+      background: linear-gradient(180deg, var(--ink), transparent);
+      animation: linePulse 2s ease-in-out infinite;
+    }
+
+    @keyframes linePulse {
+      0%, 100% { transform: scaleY(0.55); opacity: 0.35; }
+      50% { transform: scaleY(1); opacity: 1; }
+    }
+
+    /* ===== 核心：4 幕滚轮驱动黏性编排舞台（Scroll-Scrubbed Choreography） ===== */
+    .tour-track {
+      position: relative;
+      height: 460vh;
+    }
+
+    .tour-stage {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      width: 100%;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+
+    .stage-index {
+      position: absolute;
+      right: 6vw;
+      bottom: 7vh;
+      font-size: clamp(120px, 18vw, 240px);
+      font-weight: 900;
+      letter-spacing: -0.06em;
+      line-height: 0.85;
+      color: rgba(17, 16, 15, 0.045);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .tether-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 6;
+    }
+
+    /* 滚轮牵引毛线球节点（沿贝塞尔轨迹拉拽每一幕界面窗口） */
+    #scrollOrb {
+      position: absolute;
+      top: 0; left: 0;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.28), transparent 48%), var(--accent);
+      border: 3px solid #fff;
+      box-shadow: 0 12px 28px var(--accent-glow);
+      z-index: 12;
+      pointer-events: none;
+      display: grid;
+      place-items: center;
+      will-change: transform;
+      transition: background 0.3s ease;
+    }
+
+    #scrollOrb::after {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #11100f;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.72);
+    }
+
+    .scene {
+      position: absolute;
+      width: min(1080px, calc(100% - 56px));
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      align-items: center;
+      gap: 56px;
+      pointer-events: none;
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+
+    .scene.reverse {
+      grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+    }
+
+    .scene.active {
+      pointer-events: auto;
+    }
+
+    .scene-window {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: 0 24px 68px rgba(17, 16, 15, 0.085);
+      position: relative;
+      overflow: hidden;
+      will-change: transform;
+    }
+
+    .scene-window.dark {
+      background: #141312;
+      color: #f6f4ef;
+      border-color: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.24);
+    }
+
+    .scene-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .scene-copy h2 {
+      margin: 0 0 16px;
+      font-size: clamp(30px, 3.4vw, 48px);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+    }
+
+    .scene-copy p {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+
+    .scene-pills {
+      margin-top: 22px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .scene-pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--hairline);
+      color: var(--ink);
+    }
+
+    /* Scene 1: 动作状态卡片 */
+    .state-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .state-box {
+      padding: 16px;
+      border-radius: 16px;
+      background: var(--surface-soft);
+      border: 1px solid var(--hairline);
+      transition: transform 0.3s var(--ease), border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .state-box.lit {
+      background: #fff;
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px var(--accent-glow);
+    }
+
+    .state-box strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .state-box span {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* Scene 2: 光标响应矩阵 */
+    .cursor-matrix {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+
+    .cur-cell {
+      padding: 18px 8px;
+      border-radius: 16px;
+      background: var(--surface-soft);
+      border: 1px solid var(--hairline);
+      text-align: center;
+      transition: transform 0.28s var(--ease), border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .cur-cell:hover,
+    .cur-cell.lit {
+      background: #fff;
+      border-color: var(--accent);
+      transform: translateY(-4px);
+    }
+
+    .cur-glyph {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 8px;
+      font-family: "Segoe UI Symbol", system-ui, sans-serif;
+    }
+
+    .cur-name {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .cur-act {
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Scene 3: 暗色剪辑软件兼容（参考 Braix 浮层） */
+    .pro-apps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .pro-pill {
+      padding: 10px 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 13px;
+      font-weight: 600;
+      color: #f6f4ef;
+      backdrop-filter: blur(8px);
+      will-change: transform;
+    }
+
+    .pro-caption {
+      font-size: 12.5px;
+      color: rgba(246, 244, 239, 0.62);
+      line-height: 1.65;
+    }
+
+    /* Scene 4: 65 KB 极简参数面板 */
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .spec-card {
+      padding: 18px;
+      border-radius: 16px;
+      background: var(--surface-soft);
+      border: 1px solid var(--hairline);
+    }
+
+    .spec-val {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .spec-key {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .stage-dots {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      z-index: 20;
+    }
+
+    .stage-dot {
+      width: 20px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(17, 16, 15, 0.16);
+      transition: width 0.3s var(--ease), background 0.3s ease;
+    }
+
+    .stage-dot.active {
+      width: 42px;
+      background: var(--accent);
+    }
+
+    /* ===== 底部下载与快捷键 ===== */
+    .outro {
+      padding: 110px 28px 80px;
+      max-width: 820px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .outro h2 {
+      margin: 0 0 14px;
+      font-size: clamp(32px, 4vw, 52px);
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+    }
+
+    .outro p {
+      margin: 0 0 30px;
+      font-size: 15.5px;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .hotkey-bar {
+      display: inline-flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 34px;
+      padding: 14px 20px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .hotkey-bar kbd {
+      font-family: "Consolas", monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--surface-soft);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 6px;
+      padding: 2px 7px;
+      margin-right: 6px;
+    }
+
+    .outro-foot {
+      margin-top: 64px;
+      padding-top: 22px;
+      border-top: 1px solid var(--hairline);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .hero-inner,
+      .scene,
+      .scene.reverse {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .cursor-matrix {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      #scrollOrb,
+      .tether-svg {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body data-theme="chestnut">
+  <div class="top-progress" id="topProgress"></div>
+
+  <header class="nav">
+    <a class="nav-brand" href="#top">
+      <span class="brand-orb" aria-hidden="true"></span>
+      <span>栗子 · RedPanda</span>
+    </a>
+    <div class="nav-right">
+      <div class="theme-switch" role="group" aria-label="切换外观配色">
+        <button class="theme-btn active" data-set-theme="chestnut" type="button"><i style="background:#7a3b24"></i>深栗</button>
+        <button class="theme-btn" data-set-theme="orange" type="button"><i style="background:#d96b27"></i>亮橙</button>
+      </div>
+      <a class="nav-link" href="#tour">交互演示</a>
+      <a class="nav-link" href="https://github.com/852753951ldh-png/lizi-cursor" target="_blank" rel="noopener">GitHub</a>
+      <a class="nav-cta" href="https://github.com/852753951ldh-png/lizi-cursor/releases/latest" target="_blank" rel="noopener">下载 65 KB</a>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero-watermark" id="heroWatermark">REDPANDA</div>
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow"><i></i>Windows 64 位 · 单文件仅 65 KB</div>
+        <h1>栗子<br><span>跟着指针拨球的<br>桌面小熊猫伙伴</span></h1>
+        <p class="hero-desc">慢移轻拨、快移追球、按住抱球、停下小睡。不仅能读懂工字、推拉、搬移等系统光标自然换姿，更在剪映、Pr、AE、达芬奇里贴心保留专业工具指针。</p>
+        <div class="hero-actions">
+          <a class="btn-main" href="https://github.com/852753951ldh-png/lizi-cursor/releases/latest" target="_blank" rel="noopener">下载 Windows 64 位版</a>
+          <a class="btn-outline" href="#tour">向下滚动体验编排 ↓</a>
+        </div>
+      </div>
+
+      <!-- 极简毛线球物理体验台 -->
+      <div class="playground-card" id="pgCard">
+        <div class="pg-grid"></div>
+        <div class="pg-status">
+          <span>在卡片内慢移 / 快滑 / 按住体验</span>
+          <span class="pg-badge" id="pgState">静止 · 抱球小睡</span>
+        </div>
+        <svg class="pg-svg" id="pgSvg">
+          <path id="pgThread" d="" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+        </svg>
+        <div class="pg-yarn" id="pgYarn" style="left:50%;top:52%;"></div>
+        <div class="pg-foot">
+          <span>球心黑点 = 精准点击热区</span>
+          <span>深栗 / 亮橙外观随球同步</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-cue">
+      <span>SCROLL</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- 4 幕滚轮驱动黏性编排舞台 -->
+  <section class="tour-track" id="tour">
+    <div class="tour-stage" id="tourStage">
+      <div class="stage-index" id="stageIndex">01</div>
+
+      <svg class="tether-svg" id="tetherSvg">
+        <path id="tetherPath" d="" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+      </svg>
+
+      <div id="scrollOrb" aria-hidden="true"></div>
+
+      <!-- 第 1 幕：毛线球与 4 种自然节奏 -->
+      <article class="scene" id="scene0">
+        <div class="scene-window" id="win0">
+          <div class="state-grid">
+            <div class="state-box lit" data-st="0"><strong>慢移轻拨</strong><span>细微移动指针时，栗子轻巧地拨动同色毛线球。</span></div>
+            <div class="state-box" data-st="1"><strong>快移追球</strong><span>大幅跨屏滑动时，栗子加速追赶毛线球。</span></div>
+            <div class="state-box" data-st="2"><strong>按住慢拖</strong><span>按住鼠标缓拖时，双爪紧抱毛线球前行。</span></div>
+            <div class="state-box" data-st="3"><strong>停下小睡</strong><span>静止后再轻拨几下，随后抱着球安静小睡。</span></div>
+          </div>
+        </div>
+        <div class="scene-copy">
+          <div class="scene-kicker">01 / 自然物理节奏</div>
+          <h2>拨球、追球、<br>停下来抱着球小睡</h2>
+          <p>毛线球随深栗色与亮橙色外观同步变色，球心黑点始终精准对齐真实点击位置，灵动却绝不牺牲点击准度。</p>
+          <div class="scene-pills">
+            <span class="scene-pill">深栗色外观</span>
+            <span class="scene-pill">亮橙色外观</span>
+            <span class="scene-pill">球心精准热区</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 第 2 幕：读懂系统光标变换动作 -->
+      <article class="scene reverse" id="scene1">
+        <div class="scene-copy">
+          <div class="scene-kicker">02 / 系统光标感知</div>
+          <h2>每一种系统箭头，<br>都有对应的肢体回应</h2>
+          <p>快速扫过文字或按钮时不突兀变姿；稍停在工字光标上便会双爪抱住，遇到缩放与搬移箭头则顺势推拉，按住拖动时收紧前爪。</p>
+          <div class="scene-pills">
+            <span class="scene-pill">防抖不乱闪</span>
+            <span class="scene-pill">按住收紧前爪</span>
+            <span class="scene-pill">托盘可随时开关</span>
+          </div>
+        </div>
+        <div class="scene-window" id="win1">
+          <div class="cursor-matrix" id="cursorMatrix">
+            <div class="cur-cell lit"><div class="cur-glyph">I</div><div class="cur-name">工字光标</div><div class="cur-act">双爪抱住</div></div>
+            <div class="cur-cell"><div class="cur-glyph">↔</div><div class="cur-name">横向箭头</div><div class="cur-act">左右推拉</div></div>
+            <div class="cur-cell"><div class="cur-glyph">↕</div><div class="cur-name">纵向箭头</div><div class="cur-act">上下推拉</div></div>
+            <div class="cur-cell"><div class="cur-glyph">⤢</div><div class="cur-name">斜向箭头</div><div class="cur-act">斜向拉拽</div></div>
+            <div class="cur-cell"><div class="cur-glyph">✥</div><div class="cur-name">四向箭头</div><div class="cur-act">托举搬移</div></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 第 3 幕：专业剪辑软件兼容 -->
+      <article class="scene" id="scene2">
+        <div class="scene-window dark" id="win2">
+          <div class="pro-caption">在专业时间线与画布工具中，遇到专用光标或拖动操作时自动保留原软件指针，栗子退让半步继续温柔跟随。</div>
+          <div class="pro-apps" id="proApps">
+            <span class="pro-pill">剪映</span>
+            <span class="pro-pill">CapCut</span>
+            <span class="pro-pill">Premiere Pro</span>
+            <span class="pro-pill">After Effects</span>
+            <span class="pro-pill">DaVinci Resolve</span>
+          </div>
+        </div>
+        <div class="scene-copy">
+          <div class="scene-kicker">03 / 创作工具友好</div>
+          <h2>剪辑修图不打架，<br>保留原软件专业指针</h2>
+          <p>专为高强度剪辑与设计工作流打磨：切割、关键帧拖拽、遮罩微调时原汁原味保留软件光标，绝不添乱。</p>
+          <div class="scene-pills">
+            <span class="scene-pill">原生热区无偏差</span>
+            <span class="scene-pill">自定义光标方向估计</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 第 4 幕：65 KB 极简架构与双进程守护 -->
+      <article class="scene reverse" id="scene3">
+        <div class="scene-copy">
+          <div class="scene-kicker">04 / 极致轻量与安全</div>
+          <h2>65 KB 单文件，<br>双进程守护系统箭头</h2>
+          <p>无需安装运行库、零联网、零后台常驻残留。一个进程负责绘制，另一个守护进程确保退出时可靠恢复 Windows 原指针。</p>
+        </div>
+        <div class="scene-window" id="win3">
+          <div class="spec-grid">
+            <div class="spec-card"><div class="spec-val">65 KB</div><div class="spec-key">纯原生 Windows 64 位单文件</div></div>
+            <div class="spec-card"><div class="spec-val">2 进程</div><div class="spec-key">绘制 + 退出自动恢复系统箭头</div></div>
+            <div class="spec-card"><div class="spec-val">Ctrl+Alt+F9</div><div class="spec-key">精细操作一键隐身 / 返回</div></div>
+            <div class="spec-card"><div class="spec-val">Ctrl+Alt+F10</div><div class="spec-key">随时暂停或继续陪伴</div></div>
+          </div>
+        </div>
+      </article>
+
+      <div class="stage-dots">
+        <span class="stage-dot active" data-dot="0"></span>
+        <span class="stage-dot" data-dot="1"></span>
+        <span class="stage-dot" data-dot="2"></span>
+        <span class="stage-dot" data-dot="3"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="outro">
+    <h2>解压双击，即刻陪伴。</h2>
+    <p>右键系统托盘小熊猫图标即可切换外观、开关光标动作或安全退出。</p>
+    <div class="hotkey-bar">
+      <span><kbd>Ctrl + Alt + F9</kbd>隐藏并恢复系统指针</span>
+      <span><kbd>Ctrl + Alt + F10</kbd>暂停 / 继续</span>
+    </div>
+    <div class="hero-actions" style="justify-content:center;">
+      <a class="btn-main" href="https://github.com/852753951ldh-png/lizi-cursor/releases/latest" target="_blank" rel="noopener">下载 栗子-Windows-64位.zip</a>
+      <a class="btn-outline" href="https://github.com/852753951ldh-png/lizi-cursor" target="_blank" rel="noopener">GitHub 仓库</a>
+    </div>
+    <footer class="outro-foot">
+      <span>栗子 · RedPanda Cursor（MIT License）</span>
+      <span>个人作品 · 纯本机运行零联网</span>
+    </footer>
+  </section>
+
+  <script>
+    (() => {
+      /* 1. 深栗 / 亮橙实时外观切换 */
+      for (const btn of document.querySelectorAll("[data-set-theme]")) {
+        btn.addEventListener("click", () => {
+          document.body.dataset.theme = btn.dataset.setTheme;
+          for (const b of document.querySelectorAll("[data-set-theme]")) {
+            b.classList.toggle("active", b === btn);
+          }
+        });
+      }
+
+      /* 2. Hero 卡片内实时毛线球物理体验 */
+      const pgCard = document.getElementById("pgCard");
+      const pgYarn = document.getElementById("pgYarn");
+      const pgThread = document.getElementById("pgThread");
+      const pgState = document.getElementById("pgState");
+      const pg = { x: 240, y: 180, tx: 240, ty: 180, vx: 0, vy: 0, down: false, idleAt: performance.now(), inside: false };
+
+      pgCard.addEventListener("pointermove", (ev) => {
+        const r = pgCard.getBoundingClientRect();
+        pg.inside = true;
+        pg.tx = ev.clientX - r.left;
+        pg.ty = ev.clientY - r.top;
+        pg.idleAt = performance.now();
+      });
+      pgCard.addEventListener("pointerdown", () => { pg.down = true; pg.idleAt = performance.now(); });
+      window.addEventListener("pointerup", () => { pg.down = false; });
+      pgCard.addEventListener("pointerleave", () => { pg.inside = false; });
+
+      /* 3. 四幕滚轮驱动黏性舞台编排 */
+      const topProgress = document.getElementById("topProgress");
+      const heroWatermark = document.getElementById("heroWatermark");
+      const tourTrack = document.getElementById("tour");
+      const tourStage = document.getElementById("tourStage");
+      const stageIndex = document.getElementById("stageIndex");
+      const scrollOrb = document.getElementById("scrollOrb");
+      const tetherPath = document.getElementById("tetherPath");
+      const scenes = [0, 1, 2, 3].map((i) => document.getElementById(`scene${i}`));
+      const wins = [0, 1, 2, 3].map((i) => document.getElementById(`win${i}`));
+      const dots = [...document.querySelectorAll(".stage-dot")];
+      const stateBoxes = [...document.querySelectorAll(".state-box")];
+      const curCells = [...document.querySelectorAll(".cur-cell")];
+
+      let smoothPage = 0, targetPage = 0;
+      let smoothTour = 0, targetTour = 0;
+      const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+      const lerp = (a, b, t) => a + (b - a) * t;
+
+      function readScroll() {
+        const sy = window.scrollY || 0;
+        const maxPage = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        targetPage = clamp(sy / maxPage);
+        const rect = tourTrack.getBoundingClientRect();
+        const span = Math.max(1, tourTrack.offsetHeight - window.innerHeight);
+        targetTour = clamp(-rect.top / span);
+      }
+
+      function render(now) {
+        // Hero 毛线球物理
+        const pr = pgCard.getBoundingClientRect();
+        if (!pg.inside) {
+          pg.tx = pr.width * 0.5 + Math.cos(now * 0.0009) * 32;
+          pg.ty = pr.height * 0.52 + Math.sin(now * 0.0012) * 18;
+        }
+        pg.vx = pg.vx * 0.78 + (pg.tx - pg.x) * 0.12;
+        pg.vy = pg.vy * 0.78 + (pg.ty - pg.y) * 0.12;
+        pg.x += pg.vx;
+        pg.y += pg.vy;
+        const spd = Math.hypot(pg.vx, pg.vy);
+        pgYarn.style.left = `${pg.x.toFixed(1)}px`;
+        pgYarn.style.top = `${pg.y.toFixed(1)}px`;
+        pgThread.setAttribute("d", `M ${pr.width * 0.15} ${pr.height * 0.84} Q ${pg.x * 0.55} ${pr.height * 0.72} ${pg.x.toFixed(1)} ${pg.y.toFixed(1)}`);
+
+        if (pg.down) pgState.textContent = "按住慢拖 · 双爪抱球";
+        else if (pg.inside && spd > 10) pgState.textContent = "快速移动 · 加速追球";
+        else if (pg.inside && spd > 1.2) pgState.textContent = "慢慢移动 · 轻拨毛线球";
+        else if (now - pg.idleAt > 2500) pgState.textContent = "静止 · 抱着球小睡";
+
+        // 滚轮进度平滑阻尼
+        smoothPage = lerp(smoothPage, targetPage, 0.14);
+        smoothTour = lerp(smoothTour, targetTour, 0.11);
+        topProgress.style.transform = `scaleX(${smoothPage.toFixed(4)})`;
+
+        const heroT = clamp((window.scrollY || 0) / Math.max(1, window.innerHeight));
+        heroWatermark.style.transform = `translate(-50%, calc(-52% + ${(heroT * 88).toFixed(1)}px)) scale(${(1 + heroT * 0.08).toFixed(3)})`;
+        pgCard.style.transform = `translate3d(0, ${(-heroT * 34).toFixed(1)}px, 0)`;
+
+        // 4 幕均匀分布：0..0.28, 0.24..0.54, 0.50..0.78, 0.74..1.0
+        const ranges = [[0, 0.28], [0.24, 0.54], [0.50, 0.78], [0.74, 1.0]];
+        const activeIdx = smoothTour < 0.26 ? 0 : smoothTour < 0.52 ? 1 : smoothTour < 0.76 ? 2 : 3;
+        stageIndex.textContent = `0${activeIdx + 1}`;
+        dots.forEach((d, i) => d.classList.toggle("active", i === activeIdx));
+
+        scenes.forEach((sc, i) => {
+          const [start, end] = ranges[i];
+          const mid = (start + end) * 0.5;
+          const half = (end - start) * 0.5;
+          const dist = Math.abs(smoothTour - mid) / half;
+          const alpha = clamp(1 - Math.max(0, dist - 0.42) / 0.58);
+          const dir = i % 2 === 0 ? -1 : 1;
+          const slideX = (smoothTour - mid) * 280 * dir;
+          const scale = 0.94 + alpha * 0.06;
+          sc.style.opacity = alpha.toFixed(3);
+          sc.style.transform = `translate3d(${slideX.toFixed(1)}px, 0, 0) scale(${scale.toFixed(3)})`;
+          sc.classList.toggle("active", i === activeIdx);
+        });
+
+        // Scene 1 & Scene 2 内部按滚动进度依次点亮卡片
+        const s1Step = Math.min(3, Math.floor(clamp(smoothTour / 0.26) * 4));
+        stateBoxes.forEach((b, i) => b.classList.toggle("lit", i === s1Step));
+
+        const s2Step = Math.min(4, Math.floor(clamp((smoothTour - 0.25) / 0.26) * 5));
+        curCells.forEach((c, i) => c.classList.toggle("lit", i === s2Step));
+
+        // 滚轮毛线球节点沿平滑轨迹牵引当前场景窗口
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const ox = vw * (0.12 + 0.76 * (0.5 - 0.5 * Math.cos(smoothTour * Math.PI * 3)));
+        const oy = vh * (0.78 - 0.14 * Math.sin(smoothTour * Math.PI * 1.5));
+        scrollOrb.style.transform = `translate3d(${(ox - 24).toFixed(1)}px, ${(oy - 24).toFixed(1)}px, 0) rotate(${(smoothTour * 900).toFixed(1)}deg)`;
+
+        const stRect = tourStage.getBoundingClientRect();
+        const wRect = wins[activeIdx].getBoundingClientRect();
+        const ax = activeIdx % 2 === 0 ? wRect.right - stRect.left - 8 : wRect.left - stRect.left + 8;
+        const ay = wRect.top - stRect.top + wRect.height * 0.65;
+        const cx = (ox + ax) * 0.5;
+        const cy = Math.max(oy, ay) + 40;
+        tetherPath.setAttribute("d", `M ${ox.toFixed(1)} ${oy.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${ax.toFixed(1)} ${ay.toFixed(1)}`);
+
+        requestAnimationFrame(render);
+      }
+
+      window.addEventListener("scroll", readScroll, { passive: true });
+      window.addEventListener("resize", readScroll, { passive: true });
+      readScroll();
+      requestAnimationFrame(render);
+    })();
+  </script>
+</body>
+</html>
