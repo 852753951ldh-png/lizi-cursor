@@ -564,6 +564,21 @@
     }
 
     /* Scene 1: 动作状态卡片 */
+    .scene-visual {
+      width: 100%;
+      border-radius: 14px;
+      margin-bottom: 14px;
+      background: #f4f2ec;
+      border: 1px solid var(--hairline);
+      overflow: hidden;
+    }
+
+    .scene-visual img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
     .state-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -863,6 +878,9 @@
       <!-- 第 1 幕：毛线球与 4 种自然节奏 -->
       <article class="scene" id="scene0">
         <div class="scene-window" id="win0">
+          <div class="scene-visual">
+            <img src="assets/preview.png" alt="栗子实机动作：拨球、追球、抱球、小睡" loading="lazy">
+          </div>
           <div class="state-grid">
             <div class="state-box lit" data-st="0"><strong>慢移轻拨</strong><span>细微移动指针时，栗子轻巧地拨动同色毛线球。</span></div>
             <div class="state-box" data-st="1"><strong>快移追球</strong><span>大幅跨屏滑动时，栗子加速追赶毛线球。</span></div>
@@ -895,6 +913,9 @@
           </div>
         </div>
         <div class="scene-window" id="win1">
+          <div class="scene-visual">
+            <img src="assets/gestures.png" alt="栗子系统光标换姿：抱工字、推拉、斜拉、搬移" loading="lazy">
+          </div>
           <div class="cursor-matrix" id="cursorMatrix">
             <div class="cur-cell lit"><div class="cur-glyph">I</div><div class="cur-name">工字光标</div><div class="cur-act">双爪抱住</div></div>
             <div class="cur-cell"><div class="cur-glyph">↔</div><div class="cur-name">横向箭头</div><div class="cur-act">左右推拉</div></div>

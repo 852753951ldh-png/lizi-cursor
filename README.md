@@ -1,10 +1,18 @@
 # 栗子 · RedPanda Cursor
 
-> **65 KB 极致轻量的 Windows 桌面小熊猫指针伙伴 — 拨球、追球、读懂系统光标变换动作，兼容剪映与专业剪辑软件。**
+> **65 KB 单文件、零外部依赖的开源 Windows 桌面小熊猫指针伙伴 — 拨球、追球、读懂系统光标变换动作，兼容剪映与专业剪辑软件。**
 
 [![下载 Windows 64 位版](https://img.shields.io/badge/下载-Windows%2064位%20(65%20KB)-7A3B24.svg)](https://github.com/852753951ldh-png/lizi-cursor/releases/latest)
 [![在线交互展示页](https://img.shields.io/badge/官网-滚轮动效展示页-11100F.svg)](https://852753951ldh-png.github.io/lizi-cursor/)
 [![协议: MIT](https://img.shields.io/badge/协议-MIT-D96B27.svg)](LICENSE)
+
+<p align="center">
+  <img src="docs/assets/preview.png" alt="栗子动作预览：拨球、追球、抱球、小睡" width="100%">
+</p>
+
+<p align="center">
+  <img src="docs/assets/gestures.png" alt="栗子系统光标换姿：抱工字、左右拉伸、上下推拉、斜向缩放、双爪搬移" width="100%">
+</p>
 
 ---
 
@@ -20,13 +28,35 @@
   - 光标与点击热区始终由原软件精准掌控，不干扰日常办公。
 - **专为剪辑与设计软件优化**
   - 在 **剪映、CapCut、Premiere Pro、After Effects、DaVinci Resolve** 中遇到专用工具光标或拖动时，保留原软件指针，栗子继续优雅跟随。
-- **仅 65 KB · 双进程安全守护**
-  - 单文件免安装，解压双击 `RedPanda.exe` 即用。
+- **仅 65 KB · 零外部依赖 · 双进程安全守护**
+  - Windows 版仅由单个 C# 源码文件（`src/windows/Panda.cs`，1,044 行）通过系统自带 `.NET Framework 4.0` 编译而成，无需任何第三方运行库。
   - 双进程架构：主进程绘制，守护进程负责退出时自动恢复系统箭头。
 
 ---
 
-## 快捷键与托盘控制
+## 仓库结构
+
+```text
+lizi-cursor/
+├── src/
+│   ├── windows/
+│   │   ├── Panda.cs          # Windows 版完整源码（单文件 C# / WinForms + GDI+）
+│   │   ├── build.ps1         # Windows 一键编译脚本（调用系统自带 csc.exe）
+│   │   ├── Chestnut.ico      # 应用与托盘图标
+│   │   └── 使用说明.txt       # 随包附带使用说明
+│   └── macos/
+│       ├── Chestnut.c        # macOS 实验版源码（纯 C 调用 AppKit / ObjC Runtime）
+│       └── Frames.cs         # 帧图导出辅助脚本
+├── docs/
+│   ├── index.html            # 滚轮驱动交互展示页（GitHub Pages）
+│   └── assets/               # 实机动作与光标换姿预览图
+├── LICENSE                   # MIT 开源协议
+└── SECURITY.md               # 安全说明
+```
+
+---
+
+## 快捷键与托盘控制（Windows）
 
 | 操作 | 说明 |
 | --- | --- |
@@ -38,15 +68,34 @@
 
 ---
 
-## 下载与使用
+## 直接下载
 
 1. 前往 **[Releases 最新发布页](https://github.com/852753951ldh-png/lizi-cursor/releases/latest)** 下载 `栗子-Windows-64位.zip`。
 2. 解压后双击 **`RedPanda.exe`** 即可体验。
-3. 本仓库 `docs/` 目录提供在线产品展示页（GitHub Pages）：https://852753951ldh-png.github.io/lizi-cursor/
+3. 在线展示页：https://852753951ldh-png.github.io/lizi-cursor/
 
 ---
 
-## 协议与说明
+## 从源码编译
 
-- 展示页与文档采用 [MIT License](LICENSE) 开源。
-- 个人作品，暂无商业发布者签名，Release 页附带 `RedPanda.exe` 的 `SHA-256` 校验值供核验。
+### Windows（无需安装 Visual Studio 或 .NET SDK）
+
+Windows 10 / 11 系统自带 `.NET Framework 4.0` 编译器 `csc.exe`，打开 PowerShell 执行：
+
+```powershell
+cd src/windows
+.\build.ps1
+```
+
+编译完成后会在当前目录生成仅 **65 KB** 的 `RedPanda.exe`。
+
+### macOS（实验版）
+
+`src/macos/Chestnut.c` 为纯 C + AppKit 运行时实现，可使用 `xcrun clang` 编译并搭配 `Frames.cs` 导出的帧图资源打包为 `.app`。
+
+---
+
+## 协议与安全
+
+- 本项目全部源码、展示页与文档采用 [MIT License](LICENSE) 开源。
+- Release 页附带 `RedPanda.exe` 的 `SHA-256` 校验值供核验；详见 [SECURITY.md](SECURITY.md)。
